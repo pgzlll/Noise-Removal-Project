@@ -1,93 +1,80 @@
-### Kullanım Talimatları:
----------------------
-1. Proje klasörünüzün içinde "veriler" adlı bir klasör oluşturun.
-2. Temizlenecek ses dosyasını "veriler" klasörüne "Kayit.wav" ismiyle koyun.
-3. Aşağıdaki komut ile projeyi çalıştırın:
+# Gürültü Giderme ve Ses Temizleme Projesi
 
-   ```bash
-   python main.py
+Bu proje, verilen bir ses dosyasını okuyarak gürültü giderme işlemlerini uygular, temizlenmiş ses çıktısını kaydeder ve orijinal ile temizlenmiş sinyallere ait dalga formu ve spektrogram analizlerini görselleştirir.
 
-Program çalıştıktan sonra:
+---
 
-"veriler/temiz.wav" dosyası oluşturulacak.
+## Klasör Yapısı
 
-Orijinal ve temiz seslerin dalga formları ve spektrogram grafiklerini göreceksiniz.
-
-Ayrıca dalga formu karşılaştırma ve fark grafiklerini içeren pencereler açılacak.
-
-
-Notlar:
-Python 3.x ve gerekli kütüphaneler (numpy, scipy, soundfile, matplotlib) yüklü olmalıdır.
-
-Kütüphane yüklemek için aşağıdaki komutu kullanabilirsiniz:
-
-pip install numpy scipy soundfile matplotlib
-
-
-### GÜRÜLTÜ GİDERME VE SES TEMİZLEME PROJESİ
-========================================
-Bu proje, verilen bir ses dosyasını okuyarak gürültü giderme işlemlerini uygular ve temizlenmiş ses dosyasını oluşturur.
-Ayrıca orijinal ve temiz seslerin dalga formları ve spektrogramları grafik olarak gösterilir.
-
-
-### KLASÖR YAPISI
-----------------
-
+```text
 Proje_Sinyal/
 │
 ├── veriler/
-│   ├── Kayit.wav         → Orijinal ses dosyası
-│   └── temiz.wav         → Yeni ses dosyası (Temizlenmiş)
+│   ├── Kayit.wav          → Orijinal ses dosyası (girdi)
+│   └── temiz.wav          → Temizlenmiş ses dosyası (çıktı)
 │
-├── frekans_analizi.py    → Gürültü giderme algoritmaları kullanılan python dosyası
-├── grafikler.py          → Ses doyalarının grafiklerini oluşturan python dosyası
-└── main.py               → Projeyi çalıştıran ana dosya
+├── frekans_analizi.py     → Gürültü giderme algoritmalarını içeren modül
+├── grafikler.py           → Dalga formu ve spektrogram grafiklerini üreten modül
+└── main.py                → Uygulamayı başlatan ana dosya
+```
 
-### GEREKLİ KÜTÜPHANELER
----------------------
+---
 
-Projenin çalışabilmesi için ihtiyacımız olan Python kütüphaneleri:
+## Gereksinimler ve Kurulum
 
-- numpy
-- scipy
-- matplotlib
-- soundfile
+Projenin çalışması için **Python 3.x** ve aşağıdaki kütüphanelerin yüklü olması gerekir:
 
-Kütüphane kurulumu için terminalden şunu yazıp çalıştırabilirsiniz:
+* `numpy`
+* `scipy`
+* `matplotlib`
+* `soundfile`
 
-pip3 install numpy scipy matplotlib soundfile
+Kütüphaneleri kurmak için terminalde şu komutu çalıştırın:
 
+```bash
+pip install numpy scipy matplotlib soundfile
+```
 
-### ÇALIŞTIRMA TALİMATI
--------------------
+*(macOS/Linux ortamlarında `pip3 install numpy scipy matplotlib soundfile` kullanabilirsiniz.)*
 
-1. `veriler/` klasörüne `Kayit.wav` adında bir WAV dosyası ekleyin. (Mono veya stereo olabilir.)
-2. `main.py` dosyasını çalıştırın: Aşağıdaki komut ile çalıştırın
+---
 
-python main.py 
+## Kullanım
 
-Dosyayı koşturduktan sonra gerçekleşek olan adımlar:
-- İlk olarak ' frekans_analizi.py ' dosyası içindeki fonksiyon çağrılır (ses_temizle) böylece 'veriler/Kayit.wav' dosyası işlenir.
-- Ses temizleme işlemlerinin ardından temizlenmiş ses 'veriler/temiz.wav' şeklinde kaydedilir.
-- Son olarak orijinal ve temizlenmiş sese ait grafik analizleri sırasıyla gösterilir.
+1. Proje dizini içinde `veriler/` klasörü oluşturun (veya mevcut klasörü kullanın).
+2. İşlenecek ses dosyasını `veriler/Kayit.wav` adıyla bu klasöre yerleştirin *(mono veya stereo desteklenir)*.
+3. Uygulamayı başlatın:
 
-### GRAFİK ANALİZLERİ
------------------
+```bash
+python main.py
+```
 
-Program koşturulduktan sonra gösterilecek olan grafiklerin sırası aşağıdaki gibi olacaktır.
+### Çalışma Adımları
 
-- Orijinal sesin dalga formu
-- Orijinal sesin spektrogramı
-- Temizlenmiş sesin dalga formu
-- Temizleniş sesin spektrogramı
-- İki ses dalgasının üst üste karşılatırılması
-- İki spektrogramın yan yana karşılatırılması
-- Dalga formu farkı
-- Spektrogram farkı
+Program çalıştırıldığında sırasıyla şu işlemler gerçekleşir:
 
+1. `frekans_analizi.py` içindeki `ses_temizle` fonksiyonu çağrılır ve `veriler/Kayit.wav` dosyası işlenir.
+2. Elde edilen temizlenmiş ses `veriler/temiz.wav` olarak kaydedilir.
+3. `grafikler.py` aracılığıyla analiz pencereleri sırayla açılır.
 
-### NOTLAR
-------
+---
 
-- Orijinal sesin bozuk olması temizleme verimliliğini etkileyebilir.
-- ses_temizleme fonkisyonundaki bazı sabitler ihtiyaca göre yeniden ayarlanabilir.
+## Grafik Analizleri
+
+Uygulama tamamlandığında gösterilen grafiklerin sırası şu şekildedir:
+
+1. Orijinal sesin dalga formu
+2. Orijinal sesin spektrogramı
+3. Temizlenmiş sesin dalga formu
+4. Temizlenmiş sesin spektrogramı
+5. Orijinal ve temizlenmiş dalga formlarının üst üste karşılaştırılması
+6. Orijinal ve temizlenmiş spektrogramların yan yana karşılaştırılması
+7. Dalga formu farkı
+8. Spektrogram farkı
+
+---
+
+## Notlar
+
+* Girdi sesinin aşırı bozuk veya ağır gürültülü olması, temizleme kalitesini ve verimliliğini etkileyebilir.
+* `frekans_analizi.py` (`ses_temizle` fonksiyonu) içindeki sabit parametreler, ses kaydının karakteristiğine göre düzenlenebilir.
